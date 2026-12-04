@@ -19,16 +19,22 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import pl.submt.ui.calendar.CalendarScreen
+import pl.submt.ui.calendar.CalendarUiState
+import pl.submt.ui.calendar.MonthPayments
+import pl.submt.testing.TODAY
 import pl.submt.R
 import pl.submt.ui.navigation.CalendarRoute
 import pl.submt.ui.navigation.SettingsRoute
 import pl.submt.ui.navigation.StatisticsRoute
 import pl.submt.ui.navigation.SubscriptionEditRoute
 import pl.submt.ui.navigation.SubscriptionsRoute
+import pl.submt.ui.statistics.StatisticsUiState
+import pl.submt.ui.statistics.StatisticsScreen
 import pl.submt.ui.theme.SubMtTheme
 import kotlin.reflect.KClass
 
-/** UI navigation tests, run on the JVM with Robolectric (no emulator needed). */
+/** Testy nawigacji Compose uruchamiane na JVM z Robolectric. */
 @RunWith(AndroidJUnit4::class)
 class SubMtNavigationTest {
 
@@ -45,7 +51,11 @@ class SubMtNavigationTest {
                 navigatorProvider.addNavigator(ComposeNavigator())
             }
             SubMtTheme {
-                SubMtApp(navController = navController)
+                SubMtApp(
+                    navController = navController,
+                    calendarContent = { CalendarScreen(CalendarUiState(TODAY, MonthPayments.Loading), {}, {}, {}, {}) },
+                    statisticsContent = { StatisticsScreen(StatisticsUiState.Loading, {}) },
+                )
             }
         }
     }
@@ -83,16 +93,19 @@ class SubMtNavigationTest {
 
     @Test
     fun addButton_opensFormWithoutNavigationBar_andUpReturnsToList() {
-        // Found by its accessibility label, which TalkBack reads out.
+        // Przycisk można odnaleźć po etykiecie odczytywanej przez TalkBack.
         composeRule.onNodeWithContentDescription(string(R.string.action_add_subscription))
             .performClick()
 
         assertCurrentRoute(SubscriptionEditRoute::class)
+        composeRule.onNodeWithText(string(R.string.title_add_subscription)).assertIsDisplayed()
+        composeRule.onNodeWithText(string(R.string.subscriptions_empty)).assertDoesNotExist()
         composeRule.onNodeWithText(string(R.string.nav_calendar)).assertDoesNotExist()
 
         composeRule.onNodeWithContentDescription(string(R.string.action_navigate_up)).performClick()
 
         assertCurrentRoute(SubscriptionsRoute::class)
+        composeRule.onNodeWithText(string(R.string.subscriptions_empty)).assertIsDisplayed()
         composeRule.onNodeWithText(string(R.string.nav_calendar)).assertIsDisplayed()
     }
 

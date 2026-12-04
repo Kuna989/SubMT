@@ -8,6 +8,7 @@ import org.junit.Test
 import pl.submt.domain.model.DataError
 import pl.submt.domain.validation.SubscriptionField
 import pl.submt.domain.validation.SubscriptionValidator
+import pl.submt.domain.validation.ValidationError
 import pl.submt.testing.FIXED_CLOCK
 import pl.submt.testing.FakeSubscriptionRepository
 import pl.submt.testing.subscription
@@ -42,8 +43,11 @@ class SaveSubscriptionUseCaseTest {
         val result = saveSubscription(subscription(name = "", amountMinor = 0))
 
         assertEquals(
-            setOf(SubscriptionField.NAME, SubscriptionField.AMOUNT),
-            (result as SaveSubscriptionResult.Invalid).errors.keys,
+            mapOf(
+                SubscriptionField.NAME to ValidationError.REQUIRED,
+                SubscriptionField.AMOUNT to ValidationError.NOT_POSITIVE,
+            ),
+            (result as SaveSubscriptionResult.Invalid).errors,
         )
         assertTrue(repository.all.isEmpty())
     }

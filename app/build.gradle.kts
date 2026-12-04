@@ -7,6 +7,15 @@ plugins {
     alias(libs.plugins.room)
 }
 
+// Hasła i klucz podpisujący są przekazywane poza repozytorium.
+val signingVariables = listOf("SUBMT_KEYSTORE", "SUBMT_STORE_PASSWORD", "SUBMT_KEY_ALIAS", "SUBMT_KEY_PASSWORD")
+val releaseSigning = signingVariables.associateWith { providers.environmentVariable(it).orNull }
+val signRelease = releaseSigning.values.any { it != null }
+if (signRelease) {
+    val missing = releaseSigning.filterValues { it.isNullOrBlank() }.keys
+    require(missing.isEmpty()) { "Uzupełnij dane podpisu release: ${missing.joinToString()}" }
+}
+
 android {
     namespace = "pl.submt"
     compileSdk {
@@ -25,8 +34,19 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    if (signRelease) {
+        signingConfigs.create("release") {
+            storeFile = rootProject.file(requireNotNull(releaseSigning["SUBMT_KEYSTORE"]))
+            storePassword = releaseSigning["SUBMT_STORE_PASSWORD"]
+            keyAlias = releaseSigning["SUBMT_KEY_ALIAS"]
+            keyPassword = releaseSigning["SUBMT_KEY_PASSWORD"]
+        }
+    }
+
     buildTypes {
         release {
+            if (signRelease) signingConfig = signingConfigs.getByName("release")
+            isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -60,6 +80,9 @@ room {
 
 dependencies {
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.biometric)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
@@ -74,6 +97,8 @@ dependencies {
 
     implementation(libs.androidx.navigation.compose)
     implementation(libs.kotlinx.serialization.json)
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.serialization)
 
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
@@ -84,6 +109,8 @@ dependencies {
     implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     testImplementation(libs.junit)
+    testImplementation(libs.mockk)
+    testImplementation(libs.turbine)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)

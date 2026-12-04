@@ -17,7 +17,9 @@ import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import pl.submt.ui.calendar.CalendarRouteContent
 import pl.submt.ui.navigation.SubMtNavHost
+import pl.submt.ui.statistics.StatisticsRouteContent
 import pl.submt.ui.navigation.TopLevelDestination
 
 /**
@@ -29,6 +31,8 @@ import pl.submt.ui.navigation.TopLevelDestination
 fun SubMtApp(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
+    calendarContent: @Composable () -> Unit = { CalendarRouteContent() },
+    statisticsContent: @Composable () -> Unit = { StatisticsRouteContent() },
 ) {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
@@ -61,7 +65,7 @@ fun SubMtApp(
             }
         },
     ) {
-        SubMtNavHost(navController = navController)
+        SubMtNavHost(navController = navController, calendarContent = calendarContent, statisticsContent = statisticsContent)
     }
 }
 

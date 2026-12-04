@@ -6,9 +6,9 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
-import pl.submt.ui.calendar.CalendarScreen
+import pl.submt.ui.calendar.CalendarRouteContent
 import pl.submt.ui.settings.SettingsScreen
-import pl.submt.ui.statistics.StatisticsScreen
+import pl.submt.ui.statistics.StatisticsRouteContent
 import pl.submt.ui.subscriptions.SubscriptionDetailsScreen
 import pl.submt.ui.subscriptions.SubscriptionEditScreen
 import pl.submt.ui.subscriptions.SubscriptionsScreen
@@ -17,6 +17,8 @@ import pl.submt.ui.subscriptions.SubscriptionsScreen
 fun SubMtNavHost(
     navController: NavHostController,
     modifier: Modifier = Modifier,
+    calendarContent: @Composable () -> Unit = { CalendarRouteContent() },
+    statisticsContent: @Composable () -> Unit = { StatisticsRouteContent() },
 ) {
     NavHost(
         navController = navController,
@@ -48,11 +50,11 @@ fun SubMtNavHost(
         }
 
         composable<CalendarRoute> {
-            CalendarScreen()
+            calendarContent()
         }
 
         composable<StatisticsRoute> {
-            StatisticsScreen()
+            statisticsContent()
         }
 
         composable<SettingsRoute> {
