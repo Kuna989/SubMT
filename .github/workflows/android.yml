@@ -29,7 +29,7 @@ jobs:
         with:
           cache-provider: basic
       - name: Zainstaluj Android SDK
-        run: sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0'
+        run: sdkmanager --install 'platforms;android-37.2' 'build-tools;36.0.0' 'build-tools;37.0.0'
       - name: Zbuduj aplikację i uruchom testy JVM
         run: bash ./gradlew --no-daemon :app:assembleDebug :app:assembleDebugAndroidTest :app:testDebugUnitTest
       - name: Zapisz wyniki testów
@@ -61,7 +61,7 @@ jobs:
         with:
           cache-provider: basic
       - name: Zainstaluj Android SDK
-        run: sdkmanager --install 'platforms;android-37.2' 'build-tools;37.0.0'
+        run: sdkmanager --install 'platforms;android-37.2' 'build-tools;36.0.0' 'build-tools;37.0.0'
       - name: Zbuduj i zweryfikuj podpis APK
         shell: bash
         env:

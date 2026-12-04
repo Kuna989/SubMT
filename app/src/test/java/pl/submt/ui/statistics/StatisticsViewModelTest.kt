@@ -1,14 +1,17 @@
 package pl.submt.ui.statistics
 
+import androidx.lifecycle.viewModelScope
 import app.cash.turbine.test
 import io.mockk.coEvery
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import org.junit.Assert.assertEquals
@@ -33,6 +36,7 @@ class StatisticsViewModelTest {
     fun updatesTotalsOnSubscriptionAndBaseCurrencyChanges() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
+        var viewModel: StatisticsViewModel? = null
         try {
             val preferences = MutableStateFlow(AppSettings())
             val settings = mockk<SettingsRepository>()
@@ -43,7 +47,7 @@ class StatisticsViewModelTest {
             coEvery { rates.latestTable() } returns cached
             val model = StatisticsViewModel(
                 ObserveSubscriptionsUseCase(subscriptions), settings, CalculateStatisticsUseCase(rates), dispatcher,
-            )
+            ).also { viewModel = it }
 
             model.state.test {
                 assertEquals(StatisticsUiState.Loading, awaitItem())
@@ -59,6 +63,8 @@ class StatisticsViewModelTest {
                 assertEquals(null, native.rateTable)
             }
         } finally {
+            viewModel?.viewModelScope?.cancel()
+            runCurrent()
             Dispatchers.resetMain()
         }
     }
@@ -67,6 +73,7 @@ class StatisticsViewModelTest {
     fun retriesAfterTimeoutWithNoSavedRates() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         Dispatchers.setMain(dispatcher)
+        var viewModel: StatisticsViewModel? = null
         try {
             val settings = mockk<SettingsRepository>()
             every { settings.settings } returns MutableStateFlow(AppSettings())
@@ -75,7 +82,7 @@ class StatisticsViewModelTest {
             coEvery { rates.latestTable() } throws RatesUnavailableException(RateRefreshError.TIMEOUT, SocketTimeoutException())
             val model = StatisticsViewModel(
                 ObserveSubscriptionsUseCase(subscriptions), settings, CalculateStatisticsUseCase(rates), dispatcher,
-            )
+            ).also { viewModel = it }
 
             model.state.test {
                 assertEquals(StatisticsUiState.Loading, awaitItem())
@@ -88,6 +95,8 @@ class StatisticsViewModelTest {
                 assertEquals(Money(4000, "PLN"), ready.statistics.monthly)
             }
         } finally {
+            viewModel?.viewModelScope?.cancel()
+            runCurrent()
             Dispatchers.resetMain()
         }
     }
