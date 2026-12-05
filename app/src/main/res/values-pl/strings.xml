@@ -17,7 +17,6 @@
 
     <!-- Content -->
     <string name="subscriptions_empty">Nie masz jeszcze żadnych subskrypcji.\nDotknij „Dodaj subskrypcję”, aby dodać pierwszą.</string>
-    <string name="placeholder_under_construction">Ten ekran jest w trakcie budowy.</string>
     <string name="rates_connection">Nie udało się połączyć z NBP. Sprawdź połączenie z internetem.</string>
     <string name="rates_timeout">Upłynął czas oczekiwania na odpowiedź NBP.</string>
     <string name="rates_http">Serwis NBP zwrócił błąd.</string>
@@ -71,4 +70,86 @@
     <string name="lock_unlock">Odblokuj SubMT</string>
     <string name="lock_device_settings">Ustawienia zabezpieczeń telefonu</string>
     <string name="lock_unavailable">Uwierzytelnianie jest niedostępne. Sprawdź blokadę ekranu w ustawieniach telefonu.</string>
+
+    <!-- Subscription list (J5) -->
+    <string name="monthly_total_label">Miesięczny koszt aktywnych subskrypcji</string>
+    <string name="search_hint">Szukaj subskrypcji</string>
+    <string name="search_clear">Wyczyść wyszukiwanie</string>
+    <string name="search_no_results">Żadna subskrypcja nie pasuje do „%1$s”.</string>
+    <string name="next_payment_on">Następna płatność: %1$s</string>
+    <string name="subscription_cancelled">Anulowana</string>
+    <string name="subscription_active">Aktywna</string>
+    <string name="subscription_deleted">Usunięto: %1$s</string>
+    <string name="action_undo">Cofnij</string>
+    <string name="action_delete">Usuń</string>
+    <string name="action_sort">Sortuj według</string>
+    <string name="sort_name">Nazwa</string>
+    <string name="sort_next_payment">Najbliższa płatność</string>
+    <string name="sort_price">Cena miesięczna</string>
+    <string name="action_export_csv">Eksportuj do CSV</string>
+    <plurals name="export_done">
+        <item quantity="one">Wyeksportowano %1$d subskrypcję.</item>
+        <item quantity="few">Wyeksportowano %1$d subskrypcje.</item>
+        <item quantity="many">Wyeksportowano %1$d subskrypcji.</item>
+        <item quantity="other">Wyeksportowano %1$d subskrypcji.</item>
+    </plurals>
+
+    <!-- Prices -->
+    <string name="price_per_week">%1$s / tydzień</string>
+    <string name="price_per_month">%1$s / miesiąc</string>
+    <string name="price_per_quarter">%1$s / kwartał</string>
+    <string name="price_per_year">%1$s / rok</string>
+    <string name="cycle_weekly">Co tydzień</string>
+    <string name="cycle_monthly">Co miesiąc</string>
+    <string name="cycle_quarterly">Co kwartał</string>
+    <string name="cycle_yearly">Co rok</string>
+
+    <!-- Form (J6) -->
+    <string name="field_name">Nazwa</string>
+    <string name="field_amount">Kwota</string>
+    <string name="field_currency">Waluta</string>
+    <string name="field_billing_cycle">Cykl płatności</string>
+    <string name="field_first_payment">Data pierwszej płatności</string>
+    <string name="field_category">Kategoria</string>
+    <string name="field_reminder">Przypomnienie o płatności</string>
+    <string name="field_reminder_days">Przypomnij</string>
+    <string name="field_active">Subskrypcja jest aktywna</string>
+    <string name="field_notes">Notatki</string>
+    <string name="action_save">Zapisz</string>
+    <string name="action_choose_date">Wybierz datę</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Anuluj</string>
+    <string name="reminder_same_day">W dniu płatności</string>
+    <string name="reminder_off">Wyłączone</string>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d dzień wcześniej</item>
+        <item quantity="few">%1$d dni wcześniej</item>
+        <item quantity="many">%1$d dni wcześniej</item>
+        <item quantity="other">%1$d dnia wcześniej</item>
+    </plurals>
+    <string name="validation_required">To pole jest wymagane.</string>
+    <string name="validation_invalid_number">Wpisz kwotę, np. 29,99 (maksymalnie dwa miejsca po przecinku).</string>
+    <string name="validation_too_long">Ten tekst jest za długi.</string>
+    <string name="validation_not_positive">Kwota musi być większa od zera.</string>
+    <string name="validation_too_large">Kwota jest za duża.</string>
+    <string name="validation_invalid_currency">Wybierz poprawną walutę.</string>
+    <string name="validation_date_too_early">Data nie może być wcześniejsza niż 1 stycznia 2000.</string>
+    <string name="validation_date_too_late">Data jest zbyt odległa w przyszłości.</string>
+    <string name="validation_out_of_range">Wybierz wartość od %1$d do %2$d.</string>
+    <string name="validation_fix_errors">Popraw zaznaczone pola, aby zapisać.</string>
+
+    <!-- Details (J7) -->
+    <string name="monthly_cost">Koszt miesięczny</string>
+    <string name="yearly_cost">Koszt roczny</string>
+    <string name="added_on">Dodano</string>
+    <string name="upcoming_payments">Najbliższe płatności</string>
+    <string name="action_mark_cancelled">Oznacz jako anulowaną</string>
+    <string name="action_mark_active">Oznacz jako aktywną</string>
+    <string name="delete_confirm_title">Usunąć subskrypcję?</string>
+    <string name="delete_confirm_message">Subskrypcja %1$s zostanie trwale usunięta.</string>
+
+    <!-- Errors -->
+    <string name="error_not_found">Ta subskrypcja już nie istnieje.</string>
+    <string name="error_database">Nie udało się odczytać zapisanych danych. Spróbuj ponownie.</string>
+    <string name="error_file_write">Nie udało się zapisać pliku. Wybierz inne miejsce i spróbuj ponownie.</string>
 </resources>

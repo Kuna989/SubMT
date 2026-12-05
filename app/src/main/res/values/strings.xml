@@ -19,7 +19,6 @@
 
     <!-- Content -->
     <string name="subscriptions_empty">No subscriptions yet.\nTap \"Add subscription\" to add your first one.</string>
-    <string name="placeholder_under_construction">This screen is under construction.</string>
     <string name="rates_connection">Could not connect to NBP. Check your internet connection.</string>
     <string name="rates_timeout">NBP took too long to respond.</string>
     <string name="rates_http">The NBP service returned an error.</string>
@@ -73,4 +72,82 @@
     <string name="lock_unlock">Unlock SubMT</string>
     <string name="lock_device_settings">Device security settings</string>
     <string name="lock_unavailable">Authentication is unavailable. Check your device screen lock in Android settings.</string>
+
+    <!-- Subscription list (J5) -->
+    <string name="monthly_total_label">Monthly cost of active subscriptions</string>
+    <string name="search_hint">Search subscriptions</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_no_results">No subscriptions match \"%1$s\".</string>
+    <string name="next_payment_on">Next payment: %1$s</string>
+    <string name="subscription_cancelled">Cancelled</string>
+    <string name="subscription_active">Active</string>
+    <string name="subscription_deleted">%1$s deleted</string>
+    <string name="action_undo">Undo</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_sort">Sort by</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_next_payment">Next payment</string>
+    <string name="sort_price">Monthly price</string>
+    <string name="action_export_csv">Export to CSV</string>
+    <plurals name="export_done">
+        <item quantity="one">Exported %1$d subscription.</item>
+        <item quantity="other">Exported %1$d subscriptions.</item>
+    </plurals>
+
+    <!-- Prices -->
+    <string name="price_per_week">%1$s / week</string>
+    <string name="price_per_month">%1$s / month</string>
+    <string name="price_per_quarter">%1$s / quarter</string>
+    <string name="price_per_year">%1$s / year</string>
+    <string name="cycle_weekly">Weekly</string>
+    <string name="cycle_monthly">Monthly</string>
+    <string name="cycle_quarterly">Quarterly</string>
+    <string name="cycle_yearly">Yearly</string>
+
+    <!-- Form (J6) -->
+    <string name="field_name">Name</string>
+    <string name="field_amount">Amount</string>
+    <string name="field_currency">Currency</string>
+    <string name="field_billing_cycle">Billing cycle</string>
+    <string name="field_first_payment">First payment date</string>
+    <string name="field_category">Category</string>
+    <string name="field_reminder">Payment reminder</string>
+    <string name="field_reminder_days">Remind me</string>
+    <string name="field_active">Subscription is active</string>
+    <string name="field_notes">Notes</string>
+    <string name="action_save">Save</string>
+    <string name="action_choose_date">Choose date</string>
+    <string name="action_ok">OK</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="reminder_same_day">On the day of payment</string>
+    <string name="reminder_off">Off</string>
+    <plurals name="reminder_days_before">
+        <item quantity="one">%1$d day before</item>
+        <item quantity="other">%1$d days before</item>
+    </plurals>
+    <string name="validation_required">This field is required.</string>
+    <string name="validation_invalid_number">Enter an amount such as 29.99 (up to two decimal places).</string>
+    <string name="validation_too_long">This text is too long.</string>
+    <string name="validation_not_positive">The amount must be greater than zero.</string>
+    <string name="validation_too_large">The amount is too large.</string>
+    <string name="validation_invalid_currency">Choose a valid currency.</string>
+    <string name="validation_date_too_early">The date cannot be earlier than 1 January 2000.</string>
+    <string name="validation_date_too_late">The date is too far in the future.</string>
+    <string name="validation_out_of_range">Choose a value from %1$d to %2$d.</string>
+    <string name="validation_fix_errors">Correct the highlighted fields to save.</string>
+
+    <!-- Details (J7) -->
+    <string name="monthly_cost">Monthly cost</string>
+    <string name="yearly_cost">Yearly cost</string>
+    <string name="added_on">Added</string>
+    <string name="upcoming_payments">Upcoming payments</string>
+    <string name="action_mark_cancelled">Mark as cancelled</string>
+    <string name="action_mark_active">Mark as active again</string>
+    <string name="delete_confirm_title">Delete subscription?</string>
+    <string name="delete_confirm_message">%1$s will be removed permanently.</string>
+
+    <!-- Errors -->
+    <string name="error_not_found">This subscription no longer exists.</string>
+    <string name="error_database">Could not access the saved data. Try again.</string>
+    <string name="error_file_write">Could not save the file. Choose another location and try again.</string>
 </resources>

@@ -5,13 +5,12 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.toRoute
 import pl.submt.ui.calendar.CalendarRouteContent
 import pl.submt.ui.settings.SettingsScreen
 import pl.submt.ui.statistics.StatisticsRouteContent
-import pl.submt.ui.subscriptions.SubscriptionDetailsScreen
-import pl.submt.ui.subscriptions.SubscriptionEditScreen
-import pl.submt.ui.subscriptions.SubscriptionsScreen
+import pl.submt.ui.subscriptions.SubscriptionDetailsRouteContent
+import pl.submt.ui.subscriptions.SubscriptionEditRouteContent
+import pl.submt.ui.subscriptions.SubscriptionsRouteContent
 
 @Composable
 fun SubMtNavHost(
@@ -26,26 +25,24 @@ fun SubMtNavHost(
         modifier = modifier,
     ) {
         composable<SubscriptionsRoute> {
-            SubscriptionsScreen(
+            SubscriptionsRouteContent(
                 onAddSubscription = { navController.navigate(SubscriptionEditRoute()) },
                 onOpenSubscription = { id -> navController.navigate(SubscriptionDetailsRoute(id)) },
             )
         }
 
-        composable<SubscriptionDetailsRoute> { backStackEntry ->
-            val route = backStackEntry.toRoute<SubscriptionDetailsRoute>()
-            SubscriptionDetailsScreen(
-                subscriptionId = route.subscriptionId,
+        composable<SubscriptionDetailsRoute> {
+            SubscriptionDetailsRouteContent(
                 onNavigateUp = navController::navigateUp,
-                onEdit = { navController.navigate(SubscriptionEditRoute(route.subscriptionId)) },
+                onEdit = { id -> navController.navigate(SubscriptionEditRoute(id)) },
+                onDeleted = { navController.popBackStack<SubscriptionsRoute>(inclusive = false) },
             )
         }
 
-        composable<SubscriptionEditRoute> { backStackEntry ->
-            val route = backStackEntry.toRoute<SubscriptionEditRoute>()
-            SubscriptionEditScreen(
-                isNew = route.isNew,
+        composable<SubscriptionEditRoute> {
+            SubscriptionEditRouteContent(
                 onNavigateUp = navController::navigateUp,
+                onSaved = navController::navigateUp,
             )
         }
 
