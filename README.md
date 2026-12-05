@@ -37,7 +37,7 @@ Konfiguracja: `minSdk 26` (Android 8.0), `targetSdk 37`, `compileSdk 37.2`, Java
 
 ## Uruchomienie
 
-Wymagania: aktualne stabilne **Android Studio** (z obsługą Android Gradle Plugin 9.4) oraz JDK 17 lub nowszy (wbudowany w Android Studio).
+Wymagania: aktualne stabilne **Android Studio** (z obsługą Android Gradle Plugin 9.1) oraz JDK 17 lub nowszy (wbudowany w Android Studio).
 
 1. Sklonuj repozytorium:
    ```bash
