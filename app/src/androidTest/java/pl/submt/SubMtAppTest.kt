@@ -29,7 +29,17 @@ class SubMtAppTest {
 
         listOf(R.string.nav_calendar, R.string.nav_statistics, R.string.nav_settings).forEach { label ->
             composeRule.onNode(hasText(string(label)) and hasClickAction()).performClick()
-            composeRule.onNodeWithText(string(R.string.placeholder_under_construction)).assertIsDisplayed()
+            val expectedText = string(
+                when (label) {
+                    R.string.nav_statistics -> R.string.stats_monthly
+                    R.string.nav_calendar -> R.string.calendar_today
+                    else -> R.string.pref_currency
+                }
+            )
+            composeRule.waitUntil(timeoutMillis = 5_000) {
+                composeRule.onAllNodes(hasText(expectedText)).fetchSemanticsNodes().isNotEmpty()
+            }
+            composeRule.onNodeWithText(expectedText).assertIsDisplayed()
         }
     }
 }
