@@ -46,12 +46,12 @@ Tabela `subscriptions` (encja `SubscriptionEntity`, schemat: `app/schemas/`):
 | ✅ J2 | Nawigacja (Navigation Compose, NavHost, bottom bar / navigation rail dla dużych ekranów) | UI/UX, responsywność |
 | ✅ J3 | Baza danych Room: encja `Subscription`, DAO (Flow), migracje, `TypeConverter`y | Baza danych |
 | ✅ J4 | Warstwa domain: modele, `SubscriptionRepository`, use case'y (dodaj, edytuj, usuń, pobierz, wylicz następną płatność) | Architektura |
-| J5 | Ekran listy subskrypcji + suma miesięczna, wyszukiwanie/sortowanie, swipe-to-delete z cofnięciem (Snackbar „Cofnij”) | CRUD, UI |
-| J6 | Formularz dodawania/edycji z walidacją (nazwa, kwota > 0, data, cykl), komunikaty błędów pod polami | Walidacja |
-| J7 | Ekran szczegółów subskrypcji | CRUD |
-| J8 | Eksport do CSV (Storage Access Framework, zapis na `Dispatchers.IO`) | Funkcje urządzenia |
-| J9 | Testy jednostkowe: walidatory, use case'y, wyliczanie dat płatności, ViewModel listy/formularza; testy DAO (Room in-memory) | Testy |
-| J10 | Dokumentacja: diagram architektury, diagram bazy danych (ERD), opis bibliotek, instrukcja uruchomienia (README) | Dokumentacja |
+| ✅ J5 | Ekran listy subskrypcji + suma miesięczna, wyszukiwanie/sortowanie, swipe-to-delete z cofnięciem (Snackbar „Cofnij”) | CRUD, UI |
+| ✅ J6 | Formularz dodawania/edycji z walidacją (nazwa, kwota > 0, data, cykl), komunikaty błędów pod polami | Walidacja |
+| ✅ J7 | Ekran szczegółów subskrypcji | CRUD |
+| ✅ J8 | Eksport do CSV (Storage Access Framework, zapis na `Dispatchers.IO`) | Funkcje urządzenia |
+| ✅ J9 | Testy jednostkowe: walidatory, use case'y, wyliczanie dat płatności, ViewModel listy/formularza; testy DAO (Room in-memory) | Testy |
+| ✅ J10 | Dokumentacja: diagram architektury, diagram bazy danych (ERD), opis bibliotek, instrukcja uruchomienia (README) | Dokumentacja |
 
 ## Bartłomiej Kieżun – integracje, statystyki, przypomnienia i bezpieczeństwo
 
@@ -110,11 +110,11 @@ Wspólne komponenty: `ui/components/SubMtTopAppBar.kt` (pasek z opcjonalną strz
 | Dni | Jakub | Bartek |
 |---|---|---|
 | 21–22.11 | ✅ J1, ✅ J2, ✅ J3 (szkielet, nawigacja, Room) | B1 (API NBP – niezależny moduł), B6 (DataStore) |
-| 23–25.11 | ✅ J4, J5, J6 | B2 (błędy sieci), B5 (przypomnienia) |
-| 26–28.11 | J7, J8 (CSV) | B3 (statystyki), B4 (kalendarz) – na repozytorium z J4 |
-| 29.11–1.12 | J9 (testy jednostkowe) | B7 (biometria), B8 (testy UI), B9 (dostępność) |
+| 23–25.11 | ✅ J4, ✅ J5, ✅ J6 | B2 (błędy sieci), B5 (przypomnienia) |
+| 26–28.11 | ✅ J7, ✅ J8 (CSV) | B3 (statystyki), B4 (kalendarz) – na repozytorium z J4 |
+| 29.11–1.12 | ✅ J9 (testy jednostkowe) | B7 (biometria), B8 (testy UI), B9 (dostępność) |
 | **2.12** | **Feature freeze** – od tej chwili tylko poprawki błędów | |
-| 2–4.12 | J10 (diagramy, README) | B10 (podpisany APK) |
+| 2–4.12 | ✅ J10 (diagramy, README) | B10 (podpisany APK) |
 | 4–5.12 | Wspólnie: zrzuty ekranu, opis testów, próba prezentacji | |
 
 **Zależność krytyczna:** Bartek zaczyna statystyki i kalendarz po zmergowaniu J3–J4 (Room + repozytorium). Dlatego Jakub w J4 najpierw wypycha sam interfejs `SubscriptionRepository` i model domenowy – Bartek może od razu pisać na nim kod i testy (z fake'owym repozytorium). Do tego czasu Bartek robi moduły niezależne (API NBP, DataStore, przypomnienia).

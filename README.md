@@ -6,11 +6,16 @@ Autorzy: Jakub Łasiński, Bartłomiej Kieżun
 
 ## Funkcje
 
-- Dodawanie subskrypcji z kwotą i cyklem płatności
-- Przypomnienia przed płatnością
-- Suma kosztów miesięcznych i statystyki roczne
+- Lista subskrypcji z sumą miesięczną (w walucie bazowej, przeliczaną kursami NBP), wyszukiwaniem i sortowaniem (nazwa, najbliższa płatność, cena)
+- Dodawanie i edycja subskrypcji z walidacją (nazwa, kwota, waluta, cykl, data pierwszej płatności, kategoria, przypomnienie, notatki)
+- Szczegóły subskrypcji: koszt miesięczny i roczny, trzy najbliższe płatności, oznaczanie jako anulowana
+- Usuwanie gestem przesunięcia z możliwością cofnięcia (Snackbar „Cofnij”) albo z ekranu szczegółów z potwierdzeniem
+- Przypomnienia przed płatnością (powiadomienia, WorkManager)
+- Statystyki miesięczne i roczne wg kategorii
 - Kalendarz nadchodzących płatności
-- Eksport do pliku CSV
+- Eksport do pliku CSV (użytkownik wybiera miejsce zapisu – Storage Access Framework)
+- Ustawienia: waluta bazowa, domyślne przypomnienie, motyw, blokada biometryczna
+- Interfejs po polsku i angielsku, tryb ciemny, obsługa TalkBack, układ dla tabletów
 
 ## Technologie
 
@@ -22,8 +27,10 @@ Autorzy: Jakub Łasiński, Bartłomiej Kieżun
 | Wstrzykiwanie zależności | Hilt (KSP) |
 | Asynchroniczność | Kotlin Coroutines, Flow |
 | Baza danych | Room (SQLite), schematy w `app/schemas/` |
+| Sieć | Retrofit + kotlinx.serialization (kursy walut z API NBP) |
+| Ustawienia / zadania w tle | DataStore Preferences, WorkManager |
 | Nawigacja | Navigation Compose (type-safe routes), pasek nawigacji / rail zależnie od szerokości ekranu |
-| Testy | JUnit 4, Robolectric (Room i UI Compose na JVM), Compose UI Test |
+| Testy | JUnit 4, Robolectric (Room i UI Compose na JVM), Compose UI Test, MockK, Turbine, Hilt testing |
 | Build | Gradle (Kotlin DSL) + version catalog (`gradle/libs.versions.toml`) |
 
 Konfiguracja: `minSdk 26` (Android 8.0), `targetSdk 37`, `compileSdk 37.2`, Java 17.
@@ -49,7 +56,7 @@ Z linii poleceń:
 ./gradlew test
 ```
 
-Testy jednostkowe, testy bazy danych i testy nawigacji (Robolectric) – nie wymagają emulatora.
+Testy jednostkowe, testy ViewModeli, bazy danych oraz testy UI i nawigacji (Robolectric) – nie wymagają emulatora. Raport: `app/build/reports/tests/testDebugUnitTest/index.html`. Opis testów: [ARCHITEKTURA.md – Testy](docs/ARCHITEKTURA.md#6-testy).
 
 ```bash
 ./gradlew connectedAndroidTest
@@ -64,14 +71,35 @@ APK debug: `app/build/outputs/apk/debug/app-debug.apk`.
 ```
 app/src/main/java/pl/submt/
 ├── SubMtApplication.kt   # klasa Application (@HiltAndroidApp)
-├── MainActivity.kt       # jedyna aktywność, hostuje Compose
-├── di/                   # moduły Hilt (dispatchery, baza, sieć)
-├── data/                 # Room, Retrofit, DataStore, implementacje repozytoriów
-├── domain/               # modele, interfejsy repozytoriów, use case'y
-└── ui/                   # ekrany Compose + ViewModele, motyw (ui/theme)
+├── MainActivity.kt       # jedyna aktywność, hostuje Compose, blokada biometryczna
+├── di/                   # moduły Hilt (dispatchery, zegar, baza, sieć, repozytoria)
+├── data/
+│   ├── local/            # Room: baza, encje, DAO, konwertery, migracje
+│   ├── remote/           # Retrofit: API NBP
+│   ├── repository/       # implementacje repozytoriów
+│   ├── settings/         # DataStore (ustawienia)
+│   └── export/           # zapis pliku CSV przez ContentResolver (SAF)
+├── domain/
+│   ├── model/            # Subscription, Money, BillingCycle, DataResult…
+│   ├── repository/       # interfejsy repozytoriów
+│   ├── usecase/          # use case'y (zapis, usuwanie, statystyki, eksport…)
+│   ├── validation/       # walidacja formularza, parsowanie kwot
+│   ├── payment/          # wyliczanie dat płatności i przypomnień
+│   └── export/           # budowanie pliku CSV
+├── reminders/            # WorkManager + powiadomienia
+├── security/             # blokada aplikacji
+└── ui/
+    ├── subscriptions/    # lista, formularz, szczegóły (ekrany + ViewModele)
+    ├── calendar/, statistics/, settings/
+    ├── navigation/       # trasy i NavHost
+    ├── components/, format/  # wspólne komponenty, formatowanie kwot i dat
+    └── theme/            # motyw Material 3
 ```
+
+Diagram warstw, ERD bazy danych, przepływ danych i opis bibliotek: [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md).
 
 ## Dokumentacja
 
+- [Architektura, baza danych, biblioteki, testy](docs/ARCHITEKTURA.md)
 - [Wymagania projektowe](docs/WYMAGANIA.md)
 - [Podział zadań i harmonogram](docs/PODZIAL_ZADAN.md)
