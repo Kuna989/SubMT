@@ -19,6 +19,8 @@ enum class SubscriptionField {
 /** Why a field is invalid. The UI maps each value to a localized message. */
 enum class ValidationError {
     REQUIRED,
+    /** Text that is not a number, e.g. "12,3,4" or more than two decimal places. */
+    INVALID_NUMBER,
     TOO_LONG,
     NOT_POSITIVE,
     TOO_LARGE,

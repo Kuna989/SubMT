@@ -137,4 +137,21 @@ class PaymentScheduleTest {
 
         assertTrue(payments.isEmpty())
     }
+
+    // nextPayments
+
+    @Test
+    fun nextPayments_returnsRequestedCountFromDate() {
+        val payments = PaymentSchedule.nextPayments(date(2026, 1, 31), BillingCycle.MONTHLY, date(2026, 11, 21), 3)
+
+        // Anchored to the 31st: November has 30 days, December 31, February 28.
+        assertEquals(listOf(date(2026, 11, 30), date(2026, 12, 31), date(2027, 1, 31)), payments)
+    }
+
+    @Test
+    fun nextPayments_beforeFirstPayment_startsWithFirstPayment() {
+        val payments = PaymentSchedule.nextPayments(date(2027, 2, 1), BillingCycle.YEARLY, date(2026, 11, 21), 2)
+
+        assertEquals(listOf(date(2027, 2, 1), date(2028, 2, 1)), payments)
+    }
 }

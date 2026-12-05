@@ -13,4 +13,7 @@ enum class DataError {
 
     /** Reading or writing the local database failed (disk full, corrupted file, ...). */
     DATABASE,
+
+    /** Writing a file chosen by the user failed (e.g. CSV export to a removed SD card). */
+    FILE_WRITE,
 }

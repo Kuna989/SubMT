@@ -19,6 +19,17 @@ object PaymentSchedule {
         date: LocalDate,
     ): LocalDate = cycle.addTo(firstPaymentDate, indexOnOrAfter(firstPaymentDate, cycle, date))
 
+    /** The next [count] payments on or after [date], in chronological order. */
+    fun nextPayments(
+        firstPaymentDate: LocalDate,
+        cycle: BillingCycle,
+        date: LocalDate,
+        count: Int,
+    ): List<LocalDate> {
+        val start = indexOnOrAfter(firstPaymentDate, cycle, date)
+        return (0 until count).map { offset -> cycle.addTo(firstPaymentDate, start + offset) }
+    }
+
     /** All payments between [from] and [to] (both inclusive), in chronological order. */
     fun paymentsBetween(
         firstPaymentDate: LocalDate,
