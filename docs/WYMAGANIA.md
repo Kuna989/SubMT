@@ -23,7 +23,7 @@ Sprawdzenie umiejętności projektowania, implementowania, testowania i dokument
 | Obsługa błędów | Walidacja danych, obsługa wyjątków, komunikaty dla użytkownika | Walidatory formularzy, `Result`/sealed errors, Snackbar |
 | Testowanie | Testy jednostkowe i wybrane testy interfejsu | JUnit, MockK, Turbine, Compose UI Test |
 | Bezpieczeństwo | Bezpieczne przechowywanie danych, kontrola dostępu, walidacja | Blokada biometryczna/PIN, `allowBackup=false`, walidacja wejścia |
-| Wersjonowanie | Git, repozytorium z historią zmian | GitHub, gałęzie feature + Pull Requesty |
+| Wersjonowanie | Git, repozytorium z historią zmian | GitHub; fundament na `main`, moduły przez Pull Requesty (zob. [Zasady pracy z Gitem](PODZIAL_ZADAN.md#zasady-pracy-z-gitem)) |
 | Dokumentacja | Instrukcja uruchomienia, opis architektury, dokumentacja funkcjonalna | `README.md` + katalog `docs/` |
 
 > Prowadzący może określić, które wymagania są obowiązkowe, a które stanowią element rozszerzający.

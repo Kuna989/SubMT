@@ -124,6 +124,8 @@ Wspólne komponenty: `ui/components/SubMtTopAppBar.kt` (pasek z opcjonalną strz
 ## Zasady pracy z Gitem
 
 - Gałąź główna `main` – zawsze kompilująca się wersja.
-- Praca na gałęziach `feature/<nazwa>` (np. `feature/room-database`, `feature/nbp-api`), merge przez Pull Request.
+- Fundament aplikacji (J1–J4) i ekrany CRUD (J5–J10) Jakub wypychał bezpośrednio na `main` – kolejne zadania zależały od siebie, a pierwsza wersja interfejsu `SubscriptionRepository` musiała szybko trafić do Bartka (zob. „Zależność krytyczna”). Każdy commit przed wypchnięciem przechodził pełny build, testy i lint.
+- Moduły niezależne (API NBP, statystyki, kalendarz, ustawienia, przypomnienia, biometria) Bartek dostarczał przez Pull Request (PR #1 przejrzał i zmergował Jakub); workflow GitHub Actions (`.github/workflows/android.yml`) buduje aplikację i uruchamia testy.
+- W dalszym rozwoju obowiązuje praca na gałęziach `feature/<nazwa>` i merge przez Pull Request.
 - Małe, opisowe commity (np. `Add subscription form validation`).
 - Każdy commituje ze swojego konta – historia zmian pokazuje wkład obu osób.

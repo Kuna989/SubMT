@@ -186,3 +186,21 @@ Uruchomienie: `./gradlew test` (wszystkie testy poniżej działają na JVM, bez 
 | UI / nawigacja | `SubMtNavigationTest`, `CalendarScreenTest` | Pasek nawigacji, formularz bez paska, pełny scenariusz CRUD przez interfejs (dodaj → lista → szczegóły → edytuj → usuń), błędy walidacji w formularzu |
 
 Testy UI z Hilt używają `HiltTestActivity` (tylko w buildzie debug) i modułów testowych z `pl.submt.testing.di`: baza w pamięci, stała data (21.11.2026) i stałe kursy walut zamiast sieci.
+
+### Wyniki testów
+
+Ostatnie uruchomienie: **5.12.2026**, polecenie `./gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest lintDebug`.
+
+| Obszar | Liczba testów | Wynik |
+|---|---|---|
+| Logika domenowa (daty płatności, przypomnienia, koszty, walidacja, kwoty, CSV) | 51 | ✅ wszystkie zaliczone |
+| Use case'y | 25 | ✅ wszystkie zaliczone |
+| Dane (Room, konwertery, repozytoria, API NBP, DataStore) | 26 | ✅ wszystkie zaliczone |
+| ViewModele | 30 | ✅ wszystkie zaliczone |
+| UI i nawigacja (Compose + Robolectric) | 10 | ✅ wszystkie zaliczone |
+| **Razem** | **142** | **142 zaliczone, 0 nieudanych, 0 pominiętych** |
+
+- Czas wykonania testów: ok. 30 s (najdłużej trwają testy UI nawigacji – ok. 13 s – i testy DAO – ok. 7,5 s).
+- Lint (`lintDebug`): 0 błędów.
+- Testy instrumentalne (`app/src/androidTest`) kompilują się (`assembleDebugAndroidTest`); uruchamia się je na emulatorze lub telefonie poleceniem `./gradlew connectedAndroidTest`.
+- Szczegółowy raport HTML po uruchomieniu testów: `app/build/reports/tests/testDebugUnitTest/index.html`.
